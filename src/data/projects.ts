@@ -500,6 +500,42 @@ export const INITIAL_PROJECTS: Project[] = [
     }
   },
   {
+    "id": "tabcontrol-fs",
+    "title": "TabControl FS",
+    "tagline": "Switch browser tabs and tab groups effortlessly in fullscreen using customizable 2-key shortcuts.",
+    "category": "extension",
+    "status": "production",
+    "featured": false,
+    "badge": "Chrome Web Store",
+    "problemStatement": "Standard browser tab-switching shortcuts often fail or are intercepted when watching fullscreen videos or using web applications. Users also lack a fast way to toggle back to their last active tab or cycle through tab groups without leaving fullscreen.",
+    "technicalSolution": "TabControl FS combines Manifest V3 global commands with a synchronous, dynamically-synced content script that intercepts customizable 2-key shortcuts before websites can swallow them. Tab history and switch statistics are persisted across service worker restarts using chrome.storage.session and chrome.storage.sync.",
+    "techStack": [
+      "JavaScript",
+      "Manifest V3",
+      "Chrome Extensions API",
+      "HTML5",
+      "CSS3"
+    ],
+    "architectureHighlights": [
+      "Dynamic shortcut synchronization between chrome.commands and content.js via chrome.storage.local",
+      "Synchronous keydown interception with editable-element guards to preserve text editing",
+      "Session-persisted last-tab tracking via chrome.storage.session across MV3 service worker lifecycles",
+      "Serialized counter updates via a promise queue to avoid chrome.storage.sync race conditions"
+    ],
+    "screenshots": [
+      "/screenshots/tabcontrol-fs/01-overview.png",
+      "/screenshots/tabcontrol-fs/02-feature.png"
+    ],
+    "links": {},
+    "stats": {
+      "version": "v1.5.1"
+    },
+    "categoryLabel": "Chrome Extension",
+    "sandboxPreview": {
+      "enabled": false
+    }
+  },
+  {
     "id": "twitch-blind-ranking-maker",
     "title": "Twitch Blind Ranking Maker",
     "tagline": "Interactive 1920x1080 OBS overlay for multiplayer and Twitch chat blind ranking with live charts.",
