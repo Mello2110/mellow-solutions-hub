@@ -686,7 +686,8 @@ export const INITIAL_PROJECTS: Project[] = [
       "/screenshots/wato-what-are-the-odds/03-detail.png"
     ],
     "links": {
-      "demoUrl": "https://wato-what-are-the-odds.vercel.app"
+      "demoUrl": "https://wato-what-are-the-odds.vercel.app",
+      "githubUrl": "https://github.com/Mello2110/wato-what-are-the-odds"
     },
     "stats": {
       "version": "v1.0.0"
