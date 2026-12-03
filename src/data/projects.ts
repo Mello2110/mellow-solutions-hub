@@ -486,6 +486,7 @@ export const INITIAL_PROJECTS: Project[] = [
       "/screenshots/progress-bars/03-detail.png"
     ],
     "links": {
+      "demoUrl": "https://progress-bars-bice.vercel.app",
       "githubUrl": "https://github.com/Mello2110/progress-bars"
     },
     "stats": {
@@ -493,7 +494,9 @@ export const INITIAL_PROJECTS: Project[] = [
     },
     "categoryLabel": "Web App / PWA",
     "sandboxPreview": {
-      "enabled": false
+      "enabled": true,
+      "embedUrl": "https://progress-bars-bice.vercel.app",
+      "description": "Live Next.js web app deployed on Vercel with Supabase Auth and multi-tenant Row Level Security."
     }
   },
   {
