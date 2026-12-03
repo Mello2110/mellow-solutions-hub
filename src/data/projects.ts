@@ -656,6 +656,49 @@ export const INITIAL_PROJECTS: Project[] = [
     }
   },
   {
+    "id": "wato-what-are-the-odds",
+    "title": "WATO — What Are The Odds",
+    "tagline": "Sudden-death probability game with real-time odds, unlockable tiers, and live Twitch/OBS stream integration.",
+    "category": "webapp",
+    "status": "production",
+    "featured": false,
+    "badge": "Live Web App",
+    "problemStatement": "Casual probability games rarely surface exact compound odds or enforce true sudden-death stakes across heterogeneous random mechanics. Players and livestreamers also lack an integrated platform that combines cryptographically unbiased draws, persistent skill-unlocked bet tiers, and native Twitch chat voting.",
+    "technicalSolution": "WATO pairs a React 19 and TypeScript frontend with a rejection-sampled Web Crypto RNG engine (crypto.getRandomValues) across coin sequences, multi-sided dice, and a 52-card deck. Account authentication, player profiles, and a capped 5,000-entry global leaderboard persist via Vercel Serverless Functions backed by PostgreSQL, complemented by a local Vite middleware fallback and a Twitch IRC WebSocket overlay.",
+    "techStack": [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "PostgreSQL",
+      "Vercel Functions",
+      "Web Crypto API",
+      "Twitch IRC WebSocket"
+    ],
+    "architectureHighlights": [
+      "Rejection-sampled Web Crypto RNG engine (crypto.getRandomValues) computing exact compound probabilities and odds across Coin Flip, Dice Roll (d4/d6/d20), and 52-card Deck modes",
+      "34 progression achievements unlocking deeper bet tiers, visual skins, reactive cursor charms, and a custom Glass UI Studio with live CSS custom property overrides",
+      "Dual-mode REST API layer supporting Vercel Serverless Functions with PostgreSQL (pg) in production and zero-config Vite middleware JSON persistence in local development",
+      "Dedicated Twitch Chat and OBS Browser Source overlay (?mode=twitch) connecting over wss://irc-ws.chat.twitch.tv with IRCv3 tags and automatic round resolution"
+    ],
+    "screenshots": [
+      "/screenshots/wato-what-are-the-odds/01-overview.png",
+      "/screenshots/wato-what-are-the-odds/02-feature.png",
+      "/screenshots/wato-what-are-the-odds/03-detail.png"
+    ],
+    "links": {
+      "demoUrl": "https://wato-what-are-the-odds.vercel.app"
+    },
+    "stats": {
+      "version": "v1.0.0"
+    },
+    "categoryLabel": "Web App / PWA",
+    "sandboxPreview": {
+      "enabled": true,
+      "embedUrl": "https://wato-what-are-the-odds.vercel.app",
+      "description": "Live React 19 + Vercel Serverless web application with PostgreSQL persistence."
+    }
+  },
+  {
     "id": "mellow-solutions-hub",
     "title": "Mellow Solutions Hub",
     "tagline": "Curated portfolio & product showcase for developer utilities, Chrome extensions, and web applications.",
