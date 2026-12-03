@@ -125,13 +125,13 @@ export const INITIAL_PROJECTS: Project[] = [
   {
     "id": "lazyshorts",
     "title": "LazyShorts",
-    "tagline": "Hands-free auto-advance and smart negative-feedback skipping for YouTube Shorts and TikTok.",
+    "tagline": "Hands-free auto-advance, length filtering, and feedback skipping for YouTube Shorts and TikTok.",
     "category": "extension",
     "status": "production",
     "featured": true,
     "badge": "Chrome Web Store",
-    "problemStatement": "Short-form video platforms like YouTube Shorts and TikTok loop videos indefinitely by default, forcing users into repetitive manual swipes or clicks. Even after clicking Dislike or Not interested, viewers still have to manually advance to the next clip, which disrupts hands-free viewing and multitasking.",
-    "technicalSolution": "LazyShorts uses an event-driven Chrome Manifest V3 architecture with a background service worker for SPA navigation injection and a content script featuring dual video-end detection (ended event plus timeupdate guard) and loop-freeze protection. Negative feedback actions are captured via event delegation, and all user preferences persist locally via chrome.storage.sync with zero external network calls.",
+    "problemStatement": "Short-form video feeds on YouTube Shorts and TikTok loop clips indefinitely by default, forcing users into repetitive manual swipes. Viewers also still have to manually advance after dismissing unwanted clips or when encountering overly long videos, disrupting hands-free viewing.",
+    "technicalSolution": "LazyShorts uses an event-driven Chrome Manifest V3 architecture with a background service worker for SPA navigation injection and a content script combining dual video-end detection (ended plus timeupdate guard), loop-freeze protection, and immediate metadata-based max-duration filtering. Multi-language negative-feedback actions are captured via event delegation, and all preferences persist locally via chrome.storage.sync with zero external network calls.",
     "techStack": [
       "JavaScript (ES2022+)",
       "Chrome Extension Manifest V3",
@@ -141,8 +141,8 @@ export const INITIAL_PROJECTS: Project[] = [
     ],
     "architectureHighlights": [
       "Dual-trigger video completion engine combining ended events with a timeupdate loop-guard",
-      "Event-driven SPA navigation tracking via chrome.webNavigation and Navigation API",
-      "Trusted-Types-safe DOM countdown HUD with one-click skip cancellation",
+      "Immediate video-duration filtering (10-300s) synced with active-reel and TikTok feed transitions",
+      "Multi-language negative-feedback event delegation across 14 YouTube UI locales",
       "Zero-telemetry client-side state persisted solely via chrome.storage.sync"
     ],
     "screenshots": [
@@ -155,7 +155,7 @@ export const INITIAL_PROJECTS: Project[] = [
       "githubUrl": "https://github.com/Mello2110/LazyShorts"
     },
     "stats": {
-      "version": "v1.6.0"
+      "version": "v1.7.0"
     },
     "categoryLabel": "Chrome Extension",
     "sandboxPreview": {
