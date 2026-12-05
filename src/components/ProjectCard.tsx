@@ -54,7 +54,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           {/* Calm Status Indicator + Admin Flagship Toggle */}
           <div className="flex items-center gap-2 text-[11px] text-zinc-400">
             <div className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
               <span className="text-[10px] text-zinc-400">
                 {project.statusLabel || tModal.statusLive}
               </span>
@@ -174,7 +174,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               rel="noopener noreferrer"
               title="Chrome Web Store"
               aria-label={`Chrome Web Store: ${project.title}`}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-zinc-900/60 text-sky-400 transition-colors hover:border-white/20 hover:bg-zinc-800 hover:text-sky-300"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-zinc-900/60 text-zinc-300 transition-colors hover:border-white/20 hover:bg-zinc-800 hover:text-white"
             >
               <ChromeIcon className="h-3.5 w-3.5" />
             </a>

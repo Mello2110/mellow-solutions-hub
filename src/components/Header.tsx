@@ -35,7 +35,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={onScrollToTop}
               aria-label="Mellow Solutions — Scroll to top"
-              className="group flex min-w-0 items-center rounded-lg text-left transition-opacity hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+              className="group flex min-w-0 items-center rounded-lg text-left transition-opacity hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C76C6A]/70"
               title="Scroll to Top / Start"
             >
               <MellowLogo variant="compact" />
@@ -44,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({
             <Link
               href="/"
               aria-label="Mellow Solutions — Home"
-              className="group flex min-w-0 items-center rounded-lg text-left transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+              className="group flex min-w-0 items-center rounded-lg text-left transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C76C6A]/70"
             >
               <MellowLogo variant="compact" />
             </Link>
@@ -88,7 +88,7 @@ export const Header: React.FC<HeaderProps> = ({
             }`}
           >
             {isSolutionsPage ? (
-              <LayoutGrid className="h-3.5 w-3.5 text-cyan-400" />
+              <LayoutGrid className="h-3.5 w-3.5 text-[#C76C6A]" />
             ) : (
               <Briefcase className="h-3.5 w-3.5 text-[#C76C6A]" />
             )}
@@ -102,11 +102,11 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={onOpenCommandPalette}
               aria-label={t.searchPlaceholder}
-              className="group flex h-9 sm:h-auto items-center gap-2 rounded-xl border border-white/10 bg-zinc-900/60 px-2.5 sm:px-3 py-1.5 text-xs text-zinc-400 shadow-sm transition-all hover:border-cyan-500/40 hover:bg-zinc-800/80 hover:text-white"
+              className="group flex h-9 sm:h-auto items-center gap-2 rounded-xl border border-white/10 bg-zinc-900/60 px-2.5 sm:px-3 py-1.5 text-xs text-zinc-400 shadow-sm transition-all hover:border-[#C76C6A]/50 hover:bg-zinc-800/80 hover:text-white"
             >
-              <Search className="h-3.5 w-3.5 text-zinc-400 group-hover:text-cyan-400" />
+              <Search className="h-3.5 w-3.5 text-zinc-400 group-hover:text-[#C76C6A]" />
               <span className="hidden sm:inline">{t.searchPlaceholder}</span>
-              <kbd className="hidden rounded border border-white/10 bg-zinc-800/90 px-1.5 py-0.5 text-[10px] font-mono text-zinc-300 group-hover:border-cyan-500/30 sm:inline-block">
+              <kbd className="hidden rounded border border-white/10 bg-zinc-800/90 px-1.5 py-0.5 text-[10px] font-mono text-zinc-300 group-hover:border-[#C76C6A]/40 sm:inline-block">
                 {t.ctrlK}
               </kbd>
             </button>

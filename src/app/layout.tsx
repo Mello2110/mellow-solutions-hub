@@ -152,11 +152,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className="min-h-screen bg-[#07080b] font-sans text-zinc-100 antialiased tech-grid-bg relative selection:bg-cyan-400 selection:text-black">
+      <body className="min-h-screen bg-[#07080b] font-sans text-zinc-100 antialiased tech-grid-bg relative selection:bg-[#C76C6A] selection:text-white">
         {/* Restrained Ambient Backlights: Clipped inside viewport to prevent horizontal scroll */}
         <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-          <div className="glow-ambient w-[520px] h-[520px] bg-cyan-500/[0.06] -top-48 -left-40" />
-          <div className="glow-ambient w-[480px] h-[480px] bg-[#C76C6A]/[0.08] top-[42%] -right-44" />
+          <div className="glow-ambient w-[520px] h-[520px] bg-zinc-400/[0.03] -top-48 -left-40" />
+          <div className="glow-ambient w-[480px] h-[480px] bg-[#C76C6A]/[0.07] top-[42%] -right-44" />
         </div>
 
         <div className="relative z-10 flex min-h-screen flex-col">

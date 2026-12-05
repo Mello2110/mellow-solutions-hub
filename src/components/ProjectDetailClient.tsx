@@ -68,8 +68,8 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                   {project.badge}
                 </span>
               )}
-              <span className="flex items-center gap-1.5 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <span className="flex items-center gap-1.5 rounded-md border border-emerald-800/50 bg-emerald-950/60 px-2 py-0.5 text-xs text-emerald-500">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
                 {project.statusLabel || t.statusLive}
               </span>
               {project.stats?.version && (
@@ -93,7 +93,7 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                   href={project.links.chromeWebStore}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-sky-400/50 bg-sky-500 px-4 py-2 text-xs font-semibold text-zinc-950 transition-colors hover:bg-sky-400"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#C76C6A]/50 bg-[#C76C6A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:brightness-110"
                 >
                   <ChromeIcon className="h-4 w-4" />
                   <span>{t.chromeStore}</span>
@@ -104,7 +104,7 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                   href={project.links.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/40 bg-cyan-950/40 px-4 py-2 text-xs font-semibold text-cyan-200 transition-colors hover:border-cyan-400 hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-gradient-to-b from-zinc-800/80 to-zinc-900/90 px-4 py-2 text-xs font-semibold text-zinc-100 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-colors hover:border-[#C76C6A]/50 hover:text-white"
                 >
                   <ExternalLink className="h-4 w-4" />
                   <span>{t.liveDemo}</span>
@@ -125,20 +125,22 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
           </div>
 
           {/* Problem & Solution */}
-          <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
-            <section className="border-l border-rose-400/40 pl-4 py-1">
-              <h2 className="text-xs font-mono uppercase tracking-wider text-rose-300 font-semibold">
-                {t.problemTitle}
-              </h2>
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <section className="rounded-2xl border border-white/10 bg-gradient-to-b from-zinc-900/70 via-zinc-900/40 to-zinc-950/85 p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
+              <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#C76C6A] font-semibold">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#C76C6A]" />
+                <h2>{t.problemTitle}</h2>
+              </div>
               <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
                 {project.problemStatement}
               </p>
             </section>
 
-            <section className="border-l border-cyan-400/40 pl-4 py-1">
-              <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-300 font-semibold">
-                {t.solutionTitle}
-              </h2>
+            <section className="rounded-2xl border border-white/10 bg-gradient-to-b from-zinc-900/70 via-zinc-900/40 to-zinc-950/85 p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
+              <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-emerald-500 font-semibold">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+                <h2>{t.solutionTitle}</h2>
+              </div>
               <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
                 {project.technicalSolution}
               </p>
@@ -154,9 +156,9 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
               {project.architectureHighlights.map((highlight, idx) => (
                 <div
                   key={idx}
-                  className="flex items-start gap-2.5 rounded-xl border border-white/[0.07] bg-zinc-900/40 p-3.5 text-xs sm:text-sm text-zinc-300"
+                  className="flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-gradient-to-b from-zinc-900/65 to-zinc-950/85 p-3.5 text-xs sm:text-sm text-zinc-300 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C76C6A]" />
                   <span>{highlight}</span>
                 </div>
               ))}
@@ -172,7 +174,7 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
               {project.techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-lg border border-white/10 bg-zinc-900/80 px-3 py-1 text-xs font-mono text-cyan-200"
+                  className="rounded-lg border border-white/10 bg-zinc-900/80 px-3 py-1 text-xs font-mono text-zinc-200"
                 >
                   {tech}
                 </span>
@@ -191,7 +193,7 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                   href={project.sandboxPreview.embedUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs text-cyan-400 hover:underline"
+                  className="inline-flex items-center gap-1 text-xs text-[#C76C6A] hover:underline"
                 >
                   <span>{t.openInNewTab}</span>
                   <Maximize2 className="h-3 w-3" />
@@ -221,7 +223,7 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                     href={src}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex h-64 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#07080b] p-3 transition-colors hover:border-cyan-500/40"
+                    className="group flex h-64 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-zinc-900/60 to-zinc-950/90 p-3 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] transition-colors hover:border-[#C76C6A]/50"
                     title={t.openInNewTab}
                   >
                     <img

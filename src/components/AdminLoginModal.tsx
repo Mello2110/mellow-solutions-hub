@@ -98,7 +98,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label="Admin Access"
-        className="relative z-10 w-full max-w-sm overflow-hidden rounded-2xl border border-white/10 bg-[#0c0e15] p-6 shadow-2xl"
+        className="relative z-10 w-full max-w-sm overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-zinc-900/95 via-zinc-950 to-[#07080b] p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07),0_25px_50px_-12px_rgba(0,0,0,0.85)]"
       >
         <div className="flex items-center justify-between border-b border-white/5 pb-4">
           <div className="flex items-center gap-2.5">

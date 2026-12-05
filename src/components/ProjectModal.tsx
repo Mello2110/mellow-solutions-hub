@@ -62,10 +62,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
-        className="relative z-10 flex max-h-[88dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0c0e15] shadow-2xl shadow-cyan-950/40"
+        className="relative z-10 flex max-h-[88dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-zinc-900/95 via-zinc-950 to-[#07080b] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07),0_25px_50px_-12px_rgba(0,0,0,0.85)]"
       >
         {/* Header */}
-        <div className="flex items-start justify-between border-b border-white/10 bg-[#10121c]/80 p-5 sm:p-6 backdrop-blur-xl">
+        <div className="flex items-start justify-between border-b border-white/10 bg-zinc-900/70 p-5 sm:p-6 backdrop-blur-xl">
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-md border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs font-mono tracking-wide text-zinc-300 uppercase">
@@ -76,8 +76,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   {project.badge}
                 </span>
               )}
-              <span className="flex items-center gap-1.5 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <span className="flex items-center gap-1.5 rounded-md border border-emerald-800/50 bg-emerald-950/60 px-2 py-0.5 text-xs text-emerald-500">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
                 {project.statusLabel || t.statusLive}
               </span>
             </div>
@@ -121,7 +121,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     : "border-transparent text-zinc-400 hover:text-zinc-200"
                 }`}
               >
-                <Play className="h-3 w-3 text-emerald-400" />
+                <Play className="h-3 w-3 text-emerald-500" />
                 <span>{t.tabSandbox}</span>
               </button>
             )}
@@ -134,7 +134,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     : "border-transparent text-zinc-400 hover:text-zinc-200"
                 }`}
               >
-                <ImageIcon className="h-3 w-3 text-cyan-400" />
+                <ImageIcon className="h-3 w-3 text-[#C76C6A]" />
                 <span>{t.tabScreenshots} ({project.screenshots.length})</span>
               </button>
             )}
@@ -147,9 +147,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             <>
               {/* Chrome Web Store Highlight Banner */}
               {project.links.chromeWebStore && (
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5 rounded-xl border border-sky-500/30 bg-gradient-to-r from-sky-950/40 via-zinc-900/70 to-zinc-900/40 p-4 shadow-lg shadow-sky-950/20">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5 rounded-xl border border-white/10 bg-gradient-to-r from-zinc-900/90 via-zinc-900/70 to-zinc-950/80 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-500/40 bg-sky-950/80 text-sky-400 shadow-glow-cyan/20">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-zinc-900 text-zinc-200">
                       <ChromeIcon className="h-5 w-5" />
                     </div>
                     <div>
@@ -167,17 +167,17 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     href={project.links.chromeWebStore}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 rounded-lg border border-sky-400/50 bg-sky-500 px-4 py-2 text-xs font-semibold text-zinc-950 shadow-glow-cyan/30 transition-all hover:bg-sky-400 hover:shadow-glow-cyan/50 whitespace-nowrap"
+                    className="flex items-center gap-2 rounded-lg border border-[#C76C6A]/50 bg-[#C76C6A] px-4 py-2 text-xs font-semibold text-white transition-all hover:brightness-110 whitespace-nowrap"
                   >
                     <span>{language === "de" ? "Im Web Store öffnen" : "Open in Web Store"}</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-zinc-950" />
+                    <ExternalLink className="h-3.5 w-3.5 text-white" />
                   </a>
                 </div>
               )}
 
               {/* Problem Statement */}
-              <div className="border-l border-rose-400/40 pl-4 py-1">
-                <div className="text-xs font-mono uppercase tracking-wider text-rose-300 font-semibold">
+              <div className="border-l border-[#C76C6A]/50 pl-4 py-1">
+                <div className="text-xs font-mono uppercase tracking-wider text-[#C76C6A] font-semibold">
                   {t.problemTitle}
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-300">
@@ -186,8 +186,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </div>
 
               {/* Technical Solution */}
-              <div className="border-l border-cyan-400/40 pl-4 py-1">
-                <div className="text-xs font-mono uppercase tracking-wider text-cyan-300 font-semibold">
+              <div className="border-l border-emerald-700/50 pl-4 py-1">
+                <div className="text-xs font-mono uppercase tracking-wider text-emerald-500 font-semibold">
                   {t.solutionTitle}
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-300">
@@ -206,7 +206,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                       key={index}
                       className="flex items-start gap-2.5 rounded-lg border border-white/5 bg-zinc-900/40 p-2.5 text-xs text-zinc-300"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C76C6A]" />
                       <span>{highlight}</span>
                     </div>
                   ))}
@@ -222,7 +222,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   {project.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-lg border border-white/10 bg-zinc-900/80 px-2.5 py-1 text-xs font-mono text-cyan-200"
+                      className="rounded-lg border border-white/10 bg-zinc-900/80 px-2.5 py-1 text-xs font-mono text-zinc-200"
                     >
                       {tech}
                     </span>
@@ -256,7 +256,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     href={project.sandboxPreview.embedUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-cyan-400 hover:underline"
+                    className="flex items-center gap-1 text-[#C76C6A] hover:underline"
                   >
                     <span>{t.openInNewTab}</span>
                     <Maximize2 className="h-3 w-3" />
@@ -296,7 +296,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                         href={activeSrc}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-cyan-400 hover:underline"
+                        className="inline-flex items-center gap-1 text-[#C76C6A] hover:underline"
                       >
                         <span>{t.openInNewTab}</span>
                         <Maximize2 className="h-3 w-3" />
@@ -319,7 +319,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                             onClick={() => setSelectedShot(idx)}
                             className={`relative h-14 w-24 shrink-0 overflow-hidden rounded-lg border bg-[#07080b] transition-all ${
                               selectedShot === idx
-                                ? "border-cyan-400 ring-1 ring-cyan-400/50"
+                                ? "border-[#C76C6A] ring-1 ring-[#C76C6A]/50"
                                 : "border-white/10 opacity-60 hover:opacity-100"
                             }`}
                           >
@@ -340,7 +340,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#10121c]/80 p-4 sm:p-6 backdrop-blur-xl">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-zinc-900/70 p-4 sm:p-6 backdrop-blur-xl">
           <div className="flex flex-wrap gap-2">
             {project.links.chromeWebStore && (
               <a
@@ -349,7 +349,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-zinc-900/80 px-3.5 py-2 text-xs font-medium text-white transition-all hover:border-white/20 hover:bg-zinc-800"
               >
-                <ChromeIcon className="h-4 w-4 text-sky-400" />
+                <ChromeIcon className="h-4 w-4 text-zinc-200" />
                 <span>{t.chromeStore}</span>
               </a>
             )}
@@ -359,7 +359,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 href={project.links.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-zinc-900/80 px-3.5 py-2 text-xs font-medium text-white transition-all hover:border-cyan-500/40 hover:bg-zinc-800"
+                className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-zinc-900/80 px-3.5 py-2 text-xs font-medium text-white transition-all hover:border-[#C76C6A]/50 hover:bg-zinc-800"
               >
                 <ExternalLink className="h-4 w-4" />
                 <span>{t.liveDemo}</span>
@@ -382,7 +382,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           <div className="flex items-center gap-2">
             <Link
               href={`/projects/${project.id}`}
-              className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-zinc-900/60 px-3.5 py-2 text-xs font-medium text-cyan-300 transition-colors hover:border-cyan-500/40 hover:text-white"
+              className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-zinc-900/60 px-3.5 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-[#C76C6A]/50 hover:text-white"
             >
               <span>{t.openDirectPage}</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
