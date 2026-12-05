@@ -16,9 +16,9 @@ const SIZE_CLASSES: Record<NonNullable<ProjectIconProps["size"]>, string> = {
 };
 
 const FALLBACK_PADDING: Record<NonNullable<ProjectIconProps["size"]>, string> = {
-  sm: "p-1.5",
-  md: "p-2",
-  lg: "p-2.5",
+  sm: "p-1",
+  md: "p-1.5",
+  lg: "p-2",
 };
 
 export const ProjectIcon: React.FC<ProjectIconProps> = ({
@@ -28,10 +28,24 @@ export const ProjectIcon: React.FC<ProjectIconProps> = ({
   className = "",
 }) => {
   const [hasError, setHasError] = useState(false);
+  const [isSquare, setIsSquare] = useState(true);
+
   useEffect(() => {
     setHasError(false);
+    setIsSquare(true);
   }, [icon]);
+
   const showCustomIcon = Boolean(icon) && !hasError;
+
+  const handleLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const { naturalWidth, naturalHeight } = e.currentTarget;
+    if (naturalWidth > 0 && naturalHeight > 0) {
+      const ratioDiff =
+        Math.abs(naturalWidth - naturalHeight) /
+        Math.max(naturalWidth, naturalHeight);
+      setIsSquare(ratioDiff < 0.15);
+    }
+  };
 
   return (
     <div
@@ -42,8 +56,13 @@ export const ProjectIcon: React.FC<ProjectIconProps> = ({
           src={icon}
           alt={`${title} Icon`}
           loading="lazy"
+          onLoad={handleLoad}
           onError={() => setHasError(true)}
-          className="h-full w-full object-contain p-1.5"
+          className={
+            isSquare
+              ? "h-full w-full object-cover scale-[1.02]"
+              : "h-full w-full object-contain p-1"
+          }
         />
       ) : (
         <img
