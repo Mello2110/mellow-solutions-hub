@@ -138,8 +138,8 @@ export const SpotlightShowcase: React.FC<SpotlightShowcaseProps> = ({
                 </div>
 
                 <div>
-                  <div className="flex items-center gap-1.5 font-mono text-[10px] text-sky-300 uppercase tracking-wider font-semibold">
-                    <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#869eb8] uppercase tracking-wider font-semibold">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#869eb8]" />
                     {t.solutionTitle}
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-zinc-300">
@@ -235,9 +235,9 @@ export const SpotlightShowcase: React.FC<SpotlightShowcaseProps> = ({
                       href={current.links.chromeWebStore}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-zinc-900/60 py-2 text-xs font-medium text-zinc-300 transition-colors hover:border-sky-500/40 hover:bg-sky-950/30 hover:text-white"
+                      className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-zinc-900/60 py-2 text-xs font-medium text-zinc-300 transition-colors hover:border-[#324254] hover:bg-[#1C252F]/85 hover:text-white"
                     >
-                      <ChromeIcon className="h-3.5 w-3.5 text-sky-400" />
+                      <ChromeIcon className="h-3.5 w-3.5 text-[#869eb8]" />
                       <span>{t.chromeStore}</span>
                     </a>
                   )}
@@ -246,9 +246,9 @@ export const SpotlightShowcase: React.FC<SpotlightShowcaseProps> = ({
                       href={current.links.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-zinc-900/60 py-2 text-xs font-medium text-zinc-300 transition-colors hover:border-sky-500/40 hover:bg-sky-950/30 hover:text-white"
+                      className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-zinc-900/60 py-2 text-xs font-medium text-zinc-300 transition-colors hover:border-[#324254] hover:bg-[#1C252F]/85 hover:text-white"
                     >
-                      <ExternalLink className="h-3.5 w-3.5 text-sky-400" />
+                      <ExternalLink className="h-3.5 w-3.5 text-[#869eb8]" />
                       <span>{t.liveDemo}</span>
                     </a>
                   )}

@@ -28,6 +28,9 @@ const config: Config = {
           copperLight: "#db8583",
           copperDark: "#a35452",
           copperGlow: "rgba(199, 108, 106, 0.25)",
+          steel: "#1C252F",
+          steelBorder: "#324254",
+          steelLight: "#869eb8",
         },
       },
       fontFamily: {

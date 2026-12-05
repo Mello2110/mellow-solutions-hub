@@ -112,8 +112,8 @@ export const SponsorModal: React.FC<SponsorModalProps> = ({
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-sky-400" />
-                <span className="text-sky-300">{t.copied}</span>
+                <Check className="h-3.5 w-3.5 text-[#869eb8]" />
+                <span className="text-[#a5b9cf]">{t.copied}</span>
               </>
             ) : (
               <span>{t.copyButton}</span>

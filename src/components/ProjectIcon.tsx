@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 
 interface ProjectIconProps {
   icon?: string;
@@ -27,25 +27,27 @@ export const ProjectIcon: React.FC<ProjectIconProps> = ({
   size = "md",
   className = "",
 }) => {
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [hasError, setHasError] = useState(false);
-  const [isSquare, setIsSquare] = useState(true);
+  const [isSquare, setIsSquare] = useState(false);
+
+  const evaluateAspect = useCallback((img: HTMLImageElement | null) => {
+    if (!img || img.naturalWidth === 0 || img.naturalHeight === 0) return;
+    const ratioDiff =
+      Math.abs(img.naturalWidth - img.naturalHeight) /
+      Math.max(img.naturalWidth, img.naturalHeight);
+    setIsSquare(ratioDiff < 0.15);
+  }, []);
 
   useEffect(() => {
     setHasError(false);
-    setIsSquare(true);
-  }, [icon]);
+    setIsSquare(false);
+    if (imgRef.current && imgRef.current.complete) {
+      evaluateAspect(imgRef.current);
+    }
+  }, [icon, evaluateAspect]);
 
   const showCustomIcon = Boolean(icon) && !hasError;
-
-  const handleLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
-    const { naturalWidth, naturalHeight } = e.currentTarget;
-    if (naturalWidth > 0 && naturalHeight > 0) {
-      const ratioDiff =
-        Math.abs(naturalWidth - naturalHeight) /
-        Math.max(naturalWidth, naturalHeight);
-      setIsSquare(ratioDiff < 0.15);
-    }
-  };
 
   return (
     <div
@@ -53,10 +55,10 @@ export const ProjectIcon: React.FC<ProjectIconProps> = ({
     >
       {showCustomIcon ? (
         <img
+          ref={imgRef}
           src={icon}
           alt={`${title} Icon`}
-          loading="lazy"
-          onLoad={handleLoad}
+          onLoad={(e) => evaluateAspect(e.currentTarget)}
           onError={() => setHasError(true)}
           className={
             isSquare
@@ -68,7 +70,6 @@ export const ProjectIcon: React.FC<ProjectIconProps> = ({
         <img
           src="/assets/mellow-mark-2d-white.png"
           alt="Mellow Solutions"
-          loading="lazy"
           className={`h-full w-full object-contain opacity-55 ${FALLBACK_PADDING[size]}`}
         />
       )}
