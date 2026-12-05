@@ -118,9 +118,9 @@ export function SolutionsClient() {
                       {hasPreview ? (
                         <button
                           onClick={() => setPreviewItem(item)}
-                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#C76C6A]/50 bg-[#C76C6A]/15 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-[#C76C6A] hover:bg-[#C76C6A]/25"
+                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-950/40 px-3.5 py-2 text-xs font-semibold text-sky-200 transition-colors hover:border-sky-400 hover:text-white"
                         >
-                          <Play className="h-3.5 w-3.5 text-emerald-500" />
+                          <Play className="h-3.5 w-3.5 text-sky-400" />
                           <span>{t.previewButton}</span>
                         </button>
                       ) : (
@@ -171,15 +171,15 @@ export function SolutionsClient() {
                     </div>
 
                     {/* 03 Solution & Outcome */}
-                    <div className="border-l border-emerald-700/50 pl-4">
-                      <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-500">
+                    <div className="border-l border-sky-500/40 pl-4">
+                      <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-300">
                         {t.stepSolution}
                       </div>
                       <p className="mt-2.5 text-xs leading-relaxed text-zinc-300 sm:text-sm">
                         {item.solutionApproach}
                       </p>
                       <div className="mt-3 border-t border-white/[0.07] pt-2.5 text-xs text-zinc-200">
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-500">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-sky-400">
                           {t.outcomeLabel}:{" "}
                         </span>
                         {item.outcome}

@@ -69,8 +69,8 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                   {project.badge}
                 </span>
               )}
-              <span className="flex items-center gap-1.5 rounded-md border border-emerald-800/50 bg-emerald-950/60 px-2 py-0.5 text-xs text-emerald-500">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+              <span className="flex items-center gap-1.5 rounded-md border border-sky-500/25 bg-sky-950/40 px-2 py-0.5 text-xs text-sky-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
                 {project.statusLabel || t.statusLive}
               </span>
               {project.stats?.version && (
@@ -110,9 +110,9 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                   href={project.links.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-gradient-to-b from-zinc-800/80 to-zinc-900/90 px-4 py-2 text-xs font-semibold text-zinc-100 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-colors hover:border-[#C76C6A]/50 hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-gradient-to-b from-zinc-800/80 to-zinc-900/90 px-4 py-2 text-xs font-semibold text-zinc-100 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-colors hover:border-sky-500/45 hover:bg-sky-950/30 hover:text-sky-200"
                 >
-                  <ExternalLink className="h-4 w-4" />
+                  <ExternalLink className="h-4 w-4 text-sky-400" />
                   <span>{t.liveDemo}</span>
                 </a>
               )}
@@ -143,8 +143,8 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
             </section>
 
             <section className="rounded-2xl border border-white/10 bg-gradient-to-b from-zinc-900/70 via-zinc-900/40 to-zinc-950/85 p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
-              <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-emerald-500 font-semibold">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+              <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-sky-300 font-semibold">
+                <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
                 <h2>{t.solutionTitle}</h2>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">

@@ -96,6 +96,27 @@ cat_labels = {
     'other': 'Sonstiges',
 }
 
+def _check_icon_visibility(file_path):
+    """Warn during sync if a PNG icon has very low average luminance on dark backgrounds."""
+    if not file_path.lower().endswith('.png'):
+        return
+    try:
+        from PIL import Image
+        with Image.open(file_path).convert('RGBA') as img:
+            pixels = [
+                (r, g, b)
+                for r, g, b, a in img.getdata()
+                if a > 40
+            ]
+            if not pixels:
+                return
+            avg_lum = sum(0.2126 * r + 0.7152 * g + 0.0722 * b for r, g, b in pixels) / len(pixels)
+            if avg_lum < 55:
+                print(f"  [WARN] Icon '{os.path.basename(file_path)}' is very dark (avg luminance {avg_lum:.1f}/255) and may have low contrast on dark cards. Consider adding a light variant or setting 'icon:' in README.md.")
+    except Exception:
+        pass
+
+
 def resolve_project_icon(folder_path, project_id, frontmatter_icon=None):
     """Find a project icon (explicit frontmatter or auto-discovered), copy it to public/icons/projects, and return its public URL."""
     public_icons_dir = os.path.join(os.path.dirname(__file__), '..', 'public', 'icons', 'projects')
@@ -107,31 +128,46 @@ def resolve_project_icon(folder_path, project_id, frontmatter_icon=None):
             return frontmatter_icon
         explicit_src = os.path.join(folder_path, frontmatter_icon)
         if os.path.isfile(explicit_src):
+            _check_icon_visibility(explicit_src)
             ext = os.path.splitext(explicit_src)[1].lower() or '.png'
             dest_name = f"{project_id}{ext}"
             shutil.copy2(explicit_src, os.path.join(public_icons_dir, dest_name))
             return f"/icons/projects/{dest_name}"
 
-    # 2. Prioritized auto-discovery candidates inside the project repository
+    # 2. Prioritized auto-discovery candidates (light/dark-mode-safe variants first!)
     candidates = [
+        # Dedicated light/dark-bg variants first
+        os.path.join('public', 'logo-light.svg'),
+        os.path.join('public', 'logo-light.png'),
+        os.path.join('public', 'icon-light.svg'),
+        os.path.join('public', 'icon-light.png'),
+        os.path.join('public', 'logo-white.svg'),
+        os.path.join('public', 'logo-white.png'),
+        os.path.join('apps', 'web', 'public', 'logo-light.svg'),
+        os.path.join('apps', 'web', 'public', 'logo-light.png'),
+        # App / PWA icons
         os.path.join('public', 'icon-192.png'),
         os.path.join('public', 'icon-512.png'),
         os.path.join('public', 'icon.png'),
         os.path.join('public', 'icon.svg'),
         os.path.join('public', 'logo-mark.svg'),
-        os.path.join('public', 'logo-transparent.png'),
         os.path.join('public', 'favicon.svg'),
         os.path.join('public', 'favicon.png'),
         os.path.join('public', 'apple-touch-icon.png'),
+        os.path.join('public', 'logo-transparent.png'),
         os.path.join('apps', 'web', 'public', 'icon-192.png'),
-        os.path.join('apps', 'web', 'public', 'logo-transparent.png'),
         os.path.join('apps', 'web', 'public', 'favicon.png'),
+        os.path.join('apps', 'web', 'public', 'logo-transparent.png'),
+        # Chrome Extension icons
         os.path.join('icons', 'icon128.png'),
         os.path.join('icons', 'icon-128.png'),
         os.path.join('icons', 'logo.svg'),
         os.path.join('icons', 'icon.svg'),
         os.path.join('icons', 'icon48.png'),
         os.path.join('icons', 'icon-48.png'),
+        # Root-level fallbacks
+        'logo-light.svg',
+        'logo-light.png',
         'icon-512.png',
         'icon-192.png',
         'icon.png',
@@ -143,6 +179,7 @@ def resolve_project_icon(folder_path, project_id, frontmatter_icon=None):
     for rel in candidates:
         src_path = os.path.join(folder_path, rel)
         if os.path.isfile(src_path):
+            _check_icon_visibility(src_path)
             ext = os.path.splitext(src_path)[1].lower() or '.png'
             dest_name = f"{project_id}{ext}"
             shutil.copy2(src_path, os.path.join(public_icons_dir, dest_name))
