@@ -25,18 +25,22 @@ import {
 
 interface HomeClientProps {
   initialFlagshipIds: string[];
+  initialProjectOrder: string[];
   initialIsAdmin: boolean;
 }
 
 export const HomeClient: React.FC<HomeClientProps> = ({
   initialFlagshipIds,
+  initialProjectOrder,
   initialIsAdmin,
 }) => {
   const [language, setLanguage] = useState<Language>("en");
   const [flagshipIds, setFlagshipIds] = useState<string[]>(initialFlagshipIds);
+  const [projectOrder, setProjectOrder] = useState<string[]>(initialProjectOrder);
   const [isAdmin, setIsAdmin] = useState<boolean>(initialIsAdmin);
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const [togglingIds, setTogglingIds] = useState<Record<string, boolean>>({});
+  const [isReordering, setIsReordering] = useState(false);
   const [adminToast, setAdminToast] = useState<string | null>(null);
 
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -48,14 +52,30 @@ export const HomeClient: React.FC<HomeClientProps> = ({
 
   const t = DICTIONARY[language].catalog;
 
-  // Merge dynamic flagship IDs into project list
+  // Merge dynamic flagship IDs and manual project order into project list
   const projects = useMemo<Project[]>(() => {
     const flagshipSet = new Set(flagshipIds);
-    return INITIAL_PROJECTS.map((p) => ({
-      ...p,
-      featured: flagshipSet.has(p.id),
-    }));
-  }, [flagshipIds]);
+    const byId = new Map(INITIAL_PROJECTS.map((p) => [p.id, p]));
+    const ordered: Project[] = [];
+    const seen = new Set<string>();
+
+    for (const id of projectOrder) {
+      const p = byId.get(id);
+      if (p && !seen.has(id)) {
+        seen.add(id);
+        ordered.push({ ...p, featured: flagshipSet.has(p.id) });
+      }
+    }
+
+    for (const p of INITIAL_PROJECTS) {
+      if (!seen.has(p.id)) {
+        seen.add(p.id);
+        ordered.push({ ...p, featured: flagshipSet.has(p.id) });
+      }
+    }
+
+    return ordered;
+  }, [flagshipIds, projectOrder]);
 
   // Keep <html lang="..."> synchronized with the active UI language
   useEffect(() => {
@@ -168,6 +188,71 @@ export const HomeClient: React.FC<HomeClientProps> = ({
       }
     },
     [isAdmin, togglingIds, flagshipIds]
+  );
+
+  const handleMoveProject = useCallback(
+    async (
+      project: Project,
+      direction: "prev" | "next",
+      categoryProjects: Project[]
+    ) => {
+      if (!isAdmin || isReordering) return;
+
+      const currentCatIdx = categoryProjects.findIndex((p) => p.id === project.id);
+      if (currentCatIdx === -1) return;
+
+      const targetCatIdx =
+        direction === "prev" ? currentCatIdx - 1 : currentCatIdx + 1;
+      if (targetCatIdx < 0 || targetCatIdx >= categoryProjects.length) return;
+
+      const sibling = categoryProjects[targetCatIdx];
+      const previousOrder = projectOrder;
+
+      // Ensure all known project IDs are in the working array before swapping
+      const workingOrder = [...projectOrder];
+      for (const p of INITIAL_PROJECTS) {
+        if (!workingOrder.includes(p.id)) workingOrder.push(p.id);
+      }
+
+      const idxA = workingOrder.indexOf(project.id);
+      const idxB = workingOrder.indexOf(sibling.id);
+      if (idxA === -1 || idxB === -1) return;
+
+      [workingOrder[idxA], workingOrder[idxB]] = [
+        workingOrder[idxB],
+        workingOrder[idxA],
+      ];
+
+      setIsReordering(true);
+      setProjectOrder(workingOrder);
+
+      try {
+        const res = await fetch("/api/project-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ projectOrder: workingOrder }),
+        });
+
+        const data = (await res.json().catch(() => ({}))) as {
+          projectOrder?: string[];
+          error?: string;
+        };
+
+        if (!res.ok || !Array.isArray(data.projectOrder)) {
+          throw new Error(data.error || "Failed to save project order.");
+        }
+
+        setProjectOrder(data.projectOrder);
+      } catch (err) {
+        setProjectOrder(previousOrder);
+        const message =
+          err instanceof Error ? err.message : "Failed to save project order.";
+        setAdminToast(message);
+      } finally {
+        setIsReordering(false);
+      }
+    },
+    [isAdmin, isReordering, projectOrder]
   );
 
   // Toggle Language between English and German
@@ -446,7 +531,7 @@ export const HomeClient: React.FC<HomeClientProps> = ({
                     </div>
 
                     <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-                      {catProjects.map((project) => (
+                      {catProjects.map((project, idx) => (
                         <ProjectCard
                           key={project.id}
                           project={project}
@@ -455,6 +540,15 @@ export const HomeClient: React.FC<HomeClientProps> = ({
                           isAdmin={isAdmin}
                           isTogglingFlagship={Boolean(togglingIds[project.id])}
                           onToggleFlagship={(p) => void handleToggleFlagship(p)}
+                          canMovePrev={idx > 0}
+                          canMoveNext={idx < catProjects.length - 1}
+                          isReordering={isReordering}
+                          onMovePrev={() =>
+                            void handleMoveProject(project, "prev", catProjects)
+                          }
+                          onMoveNext={() =>
+                            void handleMoveProject(project, "next", catProjects)
+                          }
                         />
                       ))}
                     </div>

@@ -4,6 +4,7 @@ import React from "react";
 import { Project } from "@/types/project";
 import {
   ExternalLink,
+  ChevronLeft,
   ChevronRight,
   Star,
   Users,
@@ -22,6 +23,11 @@ interface ProjectCardProps {
   isAdmin?: boolean;
   isTogglingFlagship?: boolean;
   onToggleFlagship?: (project: Project) => void;
+  canMovePrev?: boolean;
+  canMoveNext?: boolean;
+  isReordering?: boolean;
+  onMovePrev?: () => void;
+  onMoveNext?: () => void;
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -31,6 +37,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   isAdmin = false,
   isTogglingFlagship = false,
   onToggleFlagship,
+  canMovePrev = false,
+  canMoveNext = false,
+  isReordering = false,
+  onMovePrev,
+  onMoveNext,
 }) => {
   const t = DICTIONARY[language].catalog;
   const tCat = DICTIONARY[language].categories;
@@ -60,6 +71,37 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 {project.statusLabel || tModal.statusLive}
               </span>
             </div>
+
+            {isAdmin && onMovePrev && onMoveNext && (
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  disabled={!canMovePrev || isReordering}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onMovePrev();
+                  }}
+                  title={language === "de" ? "Nach vorne verschieben" : "Move earlier"}
+                  aria-label="Move project earlier"
+                  className="flex h-6 w-6 items-center justify-center rounded-md border border-white/15 bg-zinc-900/90 text-zinc-300 transition-all hover:border-[#C76C6A]/50 hover:bg-[#C76C6A]/15 hover:text-white disabled:opacity-25 disabled:pointer-events-none"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  disabled={!canMoveNext || isReordering}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onMoveNext();
+                  }}
+                  title={language === "de" ? "Nach hinten verschieben" : "Move later"}
+                  aria-label="Move project later"
+                  className="flex h-6 w-6 items-center justify-center rounded-md border border-white/15 bg-zinc-900/90 text-zinc-300 transition-all hover:border-[#C76C6A]/50 hover:bg-[#C76C6A]/15 hover:text-white disabled:opacity-25 disabled:pointer-events-none"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
 
             {isAdmin && onToggleFlagship && (
               <button
