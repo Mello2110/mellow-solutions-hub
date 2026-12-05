@@ -16,7 +16,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSponsor, language }) => {
     <footer className="border-t border-white/5 bg-[#07080b] py-14 text-zinc-500 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Transparent About & Portfolio Notice / Disclaimer Card */}
-        <div className="mb-12 rounded-2xl border border-white/[0.07] bg-[#090b12]/80 p-6 sm:p-8 backdrop-blur-sm">
+        <div className="mb-12 rounded-2xl border border-white/[0.08] bg-gradient-to-b from-zinc-900/60 via-zinc-900/35 to-zinc-950/80 p-6 sm:p-8 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
             <div className="md:col-span-4">
               <div className="flex items-center gap-2 font-mono text-[10px] tracking-widest text-[#C76C6A] uppercase font-semibold">

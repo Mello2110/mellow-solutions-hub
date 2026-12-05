@@ -66,7 +66,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
               className={`group flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-all ${
                 isSelected
                   ? "border-[#C76C6A]/60 bg-[#C76C6A]/20 text-white shadow-glow-copper/25"
-                  : "border-white/10 bg-[#0e1017]/70 text-zinc-400 hover:border-white/20 hover:bg-[#131622] hover:text-zinc-200"
+                  : "border-white/10 bg-gradient-to-b from-zinc-900/75 to-zinc-950/85 text-zinc-400 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] hover:border-white/20 hover:from-zinc-800/80 hover:to-zinc-900/90 hover:text-zinc-200"
               }`}
             >
               <span
@@ -101,9 +101,9 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
               type="button"
               onClick={() => setIsTechExpanded((prev) => !prev)}
               aria-expanded={isTechExpanded}
-              className="group flex items-center gap-1.5 rounded-lg border border-white/10 bg-zinc-900/50 px-2.5 py-1.5 text-xs text-zinc-300 transition-colors hover:border-cyan-500/40 hover:text-white"
+              className="group flex items-center gap-1.5 rounded-lg border border-white/10 bg-zinc-900/60 px-2.5 py-1.5 text-xs text-zinc-300 transition-colors hover:border-[#C76C6A]/45 hover:text-white"
             >
-              <Filter className="h-3 w-3 text-cyan-400" />
+              <Filter className="h-3 w-3 text-[#C76C6A]" />
               <span className="text-[11px] uppercase tracking-wider font-mono">
                 {t.techFilter}
               </span>
@@ -112,7 +112,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
               </span>
               <ChevronDown
                 className={`h-3.5 w-3.5 text-zinc-400 transition-transform duration-200 ${
-                  isTechExpanded ? "rotate-180 text-cyan-400" : ""
+                  isTechExpanded ? "rotate-180 text-[#C76C6A]" : ""
                 }`}
               />
             </button>
@@ -121,7 +121,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectTech(null)}
-                className="flex items-center gap-1 rounded-lg border border-cyan-500/60 bg-cyan-950/50 px-2.5 py-1 text-[11px] font-mono text-cyan-300 transition-colors hover:border-cyan-400"
+                className="flex items-center gap-1 rounded-lg border border-[#C76C6A]/50 bg-[#C76C6A]/15 px-2.5 py-1 text-[11px] font-mono text-white transition-colors hover:border-[#C76C6A]"
               >
                 <span>{selectedTech}</span>
                 <X className="h-2.5 w-2.5 ml-0.5" />
@@ -150,8 +150,8 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
                     onClick={() => onSelectTech(isSelected ? null : tech)}
                     className={`flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-mono transition-all ${
                       isSelected
-                        ? "border-cyan-500/60 bg-cyan-950/50 text-cyan-300 shadow-glow-cyan/20"
-                        : "border-white/5 bg-zinc-900/40 text-zinc-400 hover:border-white/20 hover:text-zinc-300"
+                        ? "border-[#C76C6A]/60 bg-[#C76C6A]/20 text-white shadow-glow-copper/20"
+                        : "border-white/5 bg-zinc-900/50 text-zinc-400 hover:border-white/20 hover:text-zinc-200"
                     }`}
                   >
                     <span>{tech}</span>

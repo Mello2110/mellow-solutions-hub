@@ -366,7 +366,7 @@ export const HomeClient: React.FC<HomeClientProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t.searchPlaceholder}
-                className="w-full rounded-xl border border-white/10 bg-[#0d0e15] py-2.5 pl-10 pr-4 text-xs text-zinc-100 placeholder-zinc-500 transition-colors focus:border-cyan-500/50 focus:outline-none"
+                className="w-full rounded-xl border border-white/10 bg-zinc-900/60 py-2.5 pl-10 pr-4 text-xs text-zinc-100 placeholder-zinc-500 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] transition-colors focus:border-[#C76C6A]/60 focus:outline-none"
               />
               {searchQuery && (
                 <button
@@ -515,7 +515,7 @@ export const HomeClient: React.FC<HomeClientProps> = ({
 
       {/* Discreet Floating Admin Pill (visible only when logged in) */}
       {isAdmin && (
-        <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2.5 rounded-full border border-[#C76C6A]/40 bg-[#0c0e15]/95 px-3.5 py-2 text-xs text-zinc-200 shadow-2xl backdrop-blur-md">
+        <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2.5 rounded-full border border-[#C76C6A]/40 bg-zinc-950/95 px-3.5 py-2 text-xs text-zinc-200 shadow-2xl backdrop-blur-md">
           <span className="flex h-2 w-2 rounded-full bg-[#C76C6A]" />
           <ShieldCheck className="h-3.5 w-3.5 text-[#C76C6A]" />
           <span className="font-mono text-[11px]">

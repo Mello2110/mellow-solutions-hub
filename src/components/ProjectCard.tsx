@@ -36,7 +36,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   const tModal = DICTIONARY[language].modal;
 
   return (
-    <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0d0f17]/90 p-5 sm:p-6 transition-all duration-300 sm:hover:-translate-y-0.5 hover:border-[#C76C6A]/50 hover:shadow-card-subtle">
+    <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-zinc-900/75 via-zinc-900/45 to-zinc-950/90 p-5 sm:p-6 backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_10px_30px_-10px_rgba(0,0,0,0.65)] transition-all duration-300 sm:hover:-translate-y-0.5 hover:border-[#C76C6A]/50 hover:from-zinc-900/85 hover:via-zinc-900/55 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1),0_16px_36px_-10px_rgba(0,0,0,0.75)]">
       <div>
         {/* Header: Category Badge + Status */}
         <div className="flex h-6 items-center justify-between gap-2">
@@ -129,7 +129,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           {project.techStack.slice(0, 4).map((tech) => (
             <span
               key={tech}
-              className="rounded-md border border-white/5 bg-zinc-900/80 px-2 py-0.5 text-[10px] font-mono text-cyan-200/90"
+              className="rounded-md border border-white/[0.07] bg-zinc-900/75 px-2 py-0.5 text-[10px] font-mono text-zinc-300"
             >
               {tech}
             </span>
@@ -146,7 +146,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           <div className="flex items-center gap-3">
             {project.stats?.users && (
               <div className="flex items-center gap-1 text-zinc-300 text-[10px]">
-                <Users className="h-3 w-3 text-cyan-400" />
+                <Users className="h-3 w-3 text-zinc-400" />
                 <span>{project.stats.users}</span>
               </div>
             )}
@@ -187,7 +187,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               rel="noopener noreferrer"
               title="Live Demo"
               aria-label={`Live Demo: ${project.title}`}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-zinc-900/60 text-zinc-400 transition-colors hover:border-cyan-500/40 hover:bg-cyan-950/30 hover:text-cyan-300"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-zinc-900/60 text-zinc-400 transition-colors hover:border-[#C76C6A]/45 hover:bg-[#C76C6A]/15 hover:text-white"
             >
               <ExternalLink className="h-3.5 w-3.5" />
             </a>

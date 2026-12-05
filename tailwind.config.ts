@@ -10,12 +10,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#08090d",
+        background: "#07080b",
         surface: {
-          50: "#161822",
-          100: "#12131b",
-          200: "#0e0f16",
-          300: "#0a0b10",
+          50: "#1c1c20",
+          100: "#18181b",
+          200: "#111114",
+          300: "#09090b",
         },
         border: "rgba(255, 255, 255, 0.08)",
         brand: {
