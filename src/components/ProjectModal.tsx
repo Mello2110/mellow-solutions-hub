@@ -14,6 +14,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { ChromeIcon, GithubIcon } from "@/components/BrandIcons";
+import { ProjectIcon } from "@/components/ProjectIcon";
 import { Language, DICTIONARY } from "@/data/i18n";
 
 interface ProjectModalProps {
@@ -82,12 +83,17 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </span>
             </div>
 
-            <h2 id="project-modal-title" className="mt-2 text-xl font-bold text-white sm:text-2xl">
-              {project.title}
-            </h2>
-            <p className="mt-1 text-xs text-zinc-400 sm:text-sm">
-              {project.tagline}
-            </p>
+            <div className="mt-3 flex items-start gap-3.5">
+              <ProjectIcon icon={project.icon} title={project.title} size="md" className="mt-0.5" />
+              <div className="min-w-0">
+                <h2 id="project-modal-title" className="text-xl font-bold text-white sm:text-2xl">
+                  {project.title}
+                </h2>
+                <p className="mt-1 text-xs text-zinc-400 sm:text-sm">
+                  {project.tagline}
+                </p>
+              </div>
+            </div>
           </div>
 
           <button

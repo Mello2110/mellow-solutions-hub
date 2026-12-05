@@ -12,6 +12,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { ChromeIcon, GithubIcon } from "@/components/BrandIcons";
+import { ProjectIcon } from "@/components/ProjectIcon";
 import { Language, DICTIONARY } from "@/data/i18n";
 
 interface ProjectCardProps {
@@ -100,8 +101,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
         </div>
 
-        {/* Uniform Title Box */}
-        <div className="mt-4 min-h-[2.75rem] flex items-center">
+        {/* Dedicated Icon Slot + Uniform Title Box */}
+        <div className="mt-4 min-h-[2.75rem] flex items-center gap-3">
+          <ProjectIcon icon={project.icon} title={project.title} size="md" />
           <h3 className="text-base font-semibold text-zinc-100 line-clamp-2 leading-snug transition-colors group-hover:text-white">
             {project.title}
           </h3>

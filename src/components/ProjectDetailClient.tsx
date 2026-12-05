@@ -16,6 +16,7 @@ import {
   Coffee,
 } from "lucide-react";
 import { ChromeIcon, GithubIcon } from "@/components/BrandIcons";
+import { ProjectIcon } from "@/components/ProjectIcon";
 
 interface ProjectDetailClientProps {
   project: Project;
@@ -79,12 +80,17 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
               )}
             </div>
 
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              {project.title}
-            </h1>
-            <p className="mt-2.5 text-sm leading-relaxed text-zinc-300 sm:text-base">
-              {project.tagline}
-            </p>
+            <div className="mt-4 flex items-start gap-4">
+              <ProjectIcon icon={project.icon} title={project.title} size="lg" className="mt-0.5" />
+              <div className="min-w-0">
+                <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                  {project.title}
+                </h1>
+                <p className="mt-2.5 text-sm leading-relaxed text-zinc-300 sm:text-base">
+                  {project.tagline}
+                </p>
+              </div>
+            </div>
 
             {/* Primary Links */}
             <div className="mt-5 flex flex-wrap gap-2.5">

@@ -80,7 +80,8 @@ export const INITIAL_PROJECTS: Project[] = [
       "enabled": true,
       "embedUrl": "https://webapp-stammtisch.web.app",
       "description": "Live multi-tenant PWA hosted on Firebase Hosting with responsive mobile bottom navigation."
-    }
+    },
+    "icon": "/icons/projects/kiniffler-stammtisch-app.png"
   },
   {
     "id": "listz",
@@ -120,7 +121,8 @@ export const INITIAL_PROJECTS: Project[] = [
       "enabled": true,
       "embedUrl": "https://listz.pages.dev",
       "description": "Mobile-first touch UI optimized for handheld viewports (390x844)."
-    }
+    },
+    "icon": "/icons/projects/listz.png"
   },
   {
     "id": "lazyshorts",
@@ -160,7 +162,8 @@ export const INITIAL_PROJECTS: Project[] = [
     "categoryLabel": "Chrome Extension",
     "sandboxPreview": {
       "enabled": false
-    }
+    },
+    "icon": "/icons/projects/lazyshorts.png"
   },
   {
     "id": "colorcheck",
@@ -200,7 +203,8 @@ export const INITIAL_PROJECTS: Project[] = [
     "categoryLabel": "Chrome Extension",
     "sandboxPreview": {
       "enabled": false
-    }
+    },
+    "icon": "/icons/projects/colorcheck.png"
   },
   {
     "id": "track-dat-baby",
@@ -245,7 +249,8 @@ export const INITIAL_PROJECTS: Project[] = [
       "enabled": true,
       "embedUrl": "https://track-dat-baby.vercel.app/",
       "description": "Interactive sandbox preview of BabyTrack."
-    }
+    },
+    "icon": "/icons/projects/track-dat-baby.png"
   },
   {
     "id": "spieletag",
@@ -284,7 +289,8 @@ export const INITIAL_PROJECTS: Project[] = [
       "enabled": true,
       "embedUrl": "https://mello2110.github.io/spieletag/",
       "description": "Interactive sandbox preview of Spieletag System."
-    }
+    },
+    "icon": "/icons/projects/spieletag.png"
   },
   {
     "id": "bingo-multiplayer",
@@ -327,7 +333,8 @@ export const INITIAL_PROJECTS: Project[] = [
       "enabled": true,
       "embedUrl": "https://mello2110.github.io/bingo/",
       "description": "Interactive sandbox preview of Bingo — Realtime Multiplayer."
-    }
+    },
+    "icon": "/icons/projects/bingo-multiplayer.png"
   },
   {
     "id": "binary-explorer",
@@ -454,7 +461,8 @@ export const INITIAL_PROJECTS: Project[] = [
       "enabled": true,
       "embedUrl": "/sandboxes/akquio/index.html",
       "description": "Interactive offline demo with sample B2B data (zero live backend, no login or API calls)."
-    }
+    },
+    "icon": "/icons/projects/akquio.png"
   },
   {
     "id": "progress-bars",
@@ -497,7 +505,8 @@ export const INITIAL_PROJECTS: Project[] = [
       "enabled": true,
       "embedUrl": "https://progress-bars-bice.vercel.app",
       "description": "Live Next.js web app deployed on Vercel with Supabase Auth and multi-tenant Row Level Security."
-    }
+    },
+    "icon": "/icons/projects/progress-bars.svg"
   },
   {
     "id": "tabcontrol-fs",
@@ -533,7 +542,8 @@ export const INITIAL_PROJECTS: Project[] = [
     "categoryLabel": "Chrome Extension",
     "sandboxPreview": {
       "enabled": false
-    }
+    },
+    "icon": "/icons/projects/tabcontrol-fs.png"
   },
   {
     "id": "twitch-blind-ranking-maker",
@@ -697,12 +707,14 @@ export const INITIAL_PROJECTS: Project[] = [
       "enabled": true,
       "embedUrl": "https://wato-what-are-the-odds.vercel.app",
       "description": "Live React 19 + Vercel Serverless web application with PostgreSQL persistence."
-    }
+    },
+    "icon": "/icons/projects/wato-what-are-the-odds.png"
   },
   {
     "id": "mellow-solutions-hub",
     "title": "Mellow Solutions Hub",
     "tagline": "Curated portfolio & product showcase for developer utilities, Chrome extensions, and web applications.",
+    "icon": "/icon-192.png",
     "category": "webapp",
     "categoryLabel": "Fullstack Web App",
     "status": "production",

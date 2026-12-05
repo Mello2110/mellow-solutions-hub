@@ -23,6 +23,7 @@ export const ProjectSchema = z.object({
   id: z.string(),
   title: z.string(),
   tagline: z.string(),
+  icon: z.string().optional(),
   category: ProjectCategorySchema,
   categoryLabel: z.string(),
   status: ProjectStatusSchema.default("production"),

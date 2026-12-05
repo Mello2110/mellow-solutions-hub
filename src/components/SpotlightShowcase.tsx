@@ -11,6 +11,7 @@ import {
   Minus,
 } from "lucide-react";
 import { ChromeIcon, GithubIcon } from "@/components/BrandIcons";
+import { ProjectIcon } from "@/components/ProjectIcon";
 import { Language, DICTIONARY } from "@/data/i18n";
 
 interface SpotlightShowcaseProps {
@@ -112,13 +113,16 @@ export const SpotlightShowcase: React.FC<SpotlightShowcaseProps> = ({
           <div className="relative z-10 mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             {/* Left Column: Narrative */}
             <div className="lg:col-span-7 space-y-6">
-              <div>
-                <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
-                  {current.title}
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-zinc-300 sm:text-base">
-                  {current.tagline}
-                </p>
+              <div className="flex items-start gap-4">
+                <ProjectIcon icon={current.icon} title={current.title} size="lg" className="mt-0.5" />
+                <div className="min-w-0">
+                  <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
+                    {current.title}
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-300 sm:text-base">
+                    {current.tagline}
+                  </p>
+                </div>
               </div>
 
               {/* Problem & Solution Editorial Columns (De-boxed) */}

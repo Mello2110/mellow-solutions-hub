@@ -1,6 +1,7 @@
 import os
 import re
 import json
+import shutil
 
 def parse_frontmatter(text):
     parts = text.split('---')
@@ -95,6 +96,60 @@ cat_labels = {
     'other': 'Sonstiges',
 }
 
+def resolve_project_icon(folder_path, project_id, frontmatter_icon=None):
+    """Find a project icon (explicit frontmatter or auto-discovered), copy it to public/icons/projects, and return its public URL."""
+    public_icons_dir = os.path.join(os.path.dirname(__file__), '..', 'public', 'icons', 'projects')
+    os.makedirs(public_icons_dir, exist_ok=True)
+
+    # 1. Explicit URL or public path in frontmatter
+    if frontmatter_icon:
+        if frontmatter_icon.startswith(('http://', 'https://', '/')):
+            return frontmatter_icon
+        explicit_src = os.path.join(folder_path, frontmatter_icon)
+        if os.path.isfile(explicit_src):
+            ext = os.path.splitext(explicit_src)[1].lower() or '.png'
+            dest_name = f"{project_id}{ext}"
+            shutil.copy2(explicit_src, os.path.join(public_icons_dir, dest_name))
+            return f"/icons/projects/{dest_name}"
+
+    # 2. Prioritized auto-discovery candidates inside the project repository
+    candidates = [
+        os.path.join('public', 'icon-192.png'),
+        os.path.join('public', 'icon-512.png'),
+        os.path.join('public', 'icon.png'),
+        os.path.join('public', 'icon.svg'),
+        os.path.join('public', 'logo-mark.svg'),
+        os.path.join('public', 'logo-transparent.png'),
+        os.path.join('public', 'favicon.svg'),
+        os.path.join('public', 'favicon.png'),
+        os.path.join('public', 'apple-touch-icon.png'),
+        os.path.join('apps', 'web', 'public', 'icon-192.png'),
+        os.path.join('apps', 'web', 'public', 'logo-transparent.png'),
+        os.path.join('apps', 'web', 'public', 'favicon.png'),
+        os.path.join('icons', 'icon128.png'),
+        os.path.join('icons', 'icon-128.png'),
+        os.path.join('icons', 'logo.svg'),
+        os.path.join('icons', 'icon.svg'),
+        os.path.join('icons', 'icon48.png'),
+        os.path.join('icons', 'icon-48.png'),
+        'icon-512.png',
+        'icon-192.png',
+        'icon.png',
+        'icon.svg',
+        'logo.svg',
+        'logo.png',
+    ]
+
+    for rel in candidates:
+        src_path = os.path.join(folder_path, rel)
+        if os.path.isfile(src_path):
+            ext = os.path.splitext(src_path)[1].lower() or '.png'
+            dest_name = f"{project_id}{ext}"
+            shutil.copy2(src_path, os.path.join(public_icons_dir, dest_name))
+            return f"/icons/projects/{dest_name}"
+
+    return None
+
 flagship_json_path = os.path.join(os.path.dirname(__file__), '..', 'src', 'data', 'flagship.json')
 if os.path.isfile(flagship_json_path):
     with open(flagship_json_path, 'r', encoding='utf-8') as ff:
@@ -139,7 +194,19 @@ for folder in folder_order:
                     }
                 if 'sandbox' in d:
                     del d['sandbox']
-                    
+
+                # Icon: explicit frontmatter or auto-discovered from project repo
+                project_folder = os.path.join(r'C:\Coding', folder)
+                resolved_icon = resolve_project_icon(
+                    project_folder,
+                    d.get('id', folder.lower()),
+                    d.get('icon'),
+                )
+                if resolved_icon:
+                    d['icon'] = resolved_icon
+                elif 'icon' in d:
+                    del d['icon']
+
                 projects.append(d)
 
 # Add Mellow Solutions Hub itself as the 8th project
@@ -147,6 +214,7 @@ hub_project = {
     "id": "mellow-solutions-hub",
     "title": "Mellow Solutions Hub",
     "tagline": "Curated portfolio & product showcase for developer utilities, Chrome extensions, and web applications.",
+    "icon": "/icon-192.png",
     "category": "webapp",
     "categoryLabel": "Fullstack Web App",
     "status": "production",
