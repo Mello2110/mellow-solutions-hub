@@ -535,7 +535,9 @@ export const INITIAL_PROJECTS: Project[] = [
       "/screenshots/tabcontrol-fs/01-overview.png",
       "/screenshots/tabcontrol-fs/02-feature.png"
     ],
-    "links": {},
+    "links": {
+      "chromeWebStore": "https://chromewebstore.google.com/detail/tabcontrol-fs/obmibkmhfjpdenhflhkmdpnnieldbmlb?authuser=0&hl=de"
+    },
     "stats": {
       "version": "v1.5.1"
     },
