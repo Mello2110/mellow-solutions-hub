@@ -494,6 +494,7 @@ export const INITIAL_PROJECTS: Project[] = [
       "/screenshots/cyberpunk2077-build-hud/03-detail.png"
     ],
     "links": {
+      "demoUrl": "https://mello2110.github.io/cyberpunk2077-build-hud/",
       "githubUrl": "https://github.com/Mello2110/cyberpunk2077-build-hud"
     },
     "stats": {
@@ -501,7 +502,9 @@ export const INITIAL_PROJECTS: Project[] = [
     },
     "categoryLabel": "HTML Tool",
     "sandboxPreview": {
-      "enabled": false
+      "enabled": true,
+      "embedUrl": "https://mello2110.github.io/cyberpunk2077-build-hud/",
+      "description": "Interactive Patch 2.51 Cyberpunk 2077 Build HUD hosted on GitHub Pages."
     }
   },
   {
