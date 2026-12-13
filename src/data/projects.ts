@@ -467,6 +467,7 @@ export const INITIAL_PROJECTS: Project[] = [
   {
     "id": "cyberpunk2077-build-hud",
     "title": "CP2077 Modular Build HUD",
+    "icon": "/icons/projects/cyberpunk2077-build-hud.png",
     "tagline": "Standalone single-file Cyberpunk 2077 (Patch 2.51) build planner with URL sharing and AI-agent JSON export.",
     "category": "tool",
     "status": "production",
