@@ -198,7 +198,7 @@ export const INITIAL_PROJECTS: Project[] = [
       "githubUrl": "https://github.com/Mello2110/ColorCheck"
     },
     "stats": {
-      "version": "v2.4.0"
+      "version": "v2.4.1"
     },
     "categoryLabel": "Chrome Extension",
     "sandboxPreview": {
@@ -463,6 +463,45 @@ export const INITIAL_PROJECTS: Project[] = [
       "description": "Interactive offline demo with sample B2B data (zero live backend, no login or API calls)."
     },
     "icon": "/icons/projects/akquio.png"
+  },
+  {
+    "id": "cyberpunk2077-build-hud",
+    "title": "CP2077 Modular Build HUD",
+    "tagline": "Standalone single-file Cyberpunk 2077 (Patch 2.51) build planner with URL sharing and AI-agent JSON export.",
+    "category": "tool",
+    "status": "production",
+    "featured": false,
+    "badge": "Open Source",
+    "problemStatement": "Planning late-game Cyberpunk 2077 builds across Patch 2.51 and Phantom Liberty requires tracking attribute caps, cascading perk prerequisites, cyberware capacity limits, and operating-system synergies simultaneously. Existing web planners often rely on heavy accounts, bloated UIs, or outdated patch tables that make rapid iteration and AI-assisted build sharing cumbersome.",
+    "technicalSolution": "Implemented as a zero-dependency single-file HTML5 application containing an embedded 352-entry Patch 2.51 dataset (attributes, perks, cyberware, quickhacks, weapons, and Relic nodes) rendered inside a non-scrolling 3-column tactical HUD. Client-side state persists automatically in localStorage, serializes complete builds into URL-safe Base64 hashes (#b=...), and exports a structured JSON schema plus a one-click AI-agent prompt containing all valid entity IDs.",
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "Vanilla JavaScript",
+      "LocalStorage API",
+      "SVG"
+    ],
+    "architectureHighlights": [
+      "Zero-build single-file architecture bundling 352 Patch 2.51 game entities, CSS Grid HUD, and state engine in index.html",
+      "Recursive perk prerequisite validation (req) and live cyberware capacity metering with Fury Zone and Overload states",
+      "Context-sensitive right panel switching automatically between Quickhack Queue (Cyberdeck) and OS Telemetry (Sandevistan/Berserk/Chrome Compressor)",
+      "Stateless Base64 URL-hash sharing (#b=...) alongside JSON import/export and a schema-aware AI-agent prompt generator"
+    ],
+    "screenshots": [
+      "/screenshots/cyberpunk2077-build-hud/01-overview.png",
+      "/screenshots/cyberpunk2077-build-hud/02-feature.png",
+      "/screenshots/cyberpunk2077-build-hud/03-detail.png"
+    ],
+    "links": {
+      "githubUrl": "https://github.com/Mello2110/cyberpunk2077-build-hud"
+    },
+    "stats": {
+      "version": "v1.0.0"
+    },
+    "categoryLabel": "HTML Tool",
+    "sandboxPreview": {
+      "enabled": false
+    }
   },
   {
     "id": "progress-bars",
