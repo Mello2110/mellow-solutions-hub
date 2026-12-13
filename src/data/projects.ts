@@ -474,7 +474,7 @@ export const INITIAL_PROJECTS: Project[] = [
     "featured": false,
     "badge": "Open Source",
     "problemStatement": "Planning late-game Cyberpunk 2077 builds across Patch 2.51 and Phantom Liberty requires tracking attribute caps, cascading perk prerequisites, cyberware capacity limits, and operating-system synergies simultaneously. Existing web planners often rely on heavy accounts, bloated UIs, or outdated patch tables that make rapid iteration and AI-assisted build sharing cumbersome.",
-    "technicalSolution": "Implemented as a zero-dependency single-file HTML5 application containing an embedded 352-entry Patch 2.51 dataset (attributes, perks, cyberware, quickhacks, weapons, and Relic nodes) rendered inside a non-scrolling 3-column tactical HUD. Client-side state persists automatically in localStorage, serializes complete builds into URL-safe Base64 hashes (#b=...), and exports a structured JSON schema plus a one-click AI-agent prompt containing all valid entity IDs.",
+    "technicalSolution": "Implemented as a zero-dependency single-file HTML5 application containing an embedded 352-entry Patch 2.51 dataset (attributes, perks, cyberware, quickhacks, weapons, and Relic nodes) with instant EN/DE localization inside a non-scrolling 3-column tactical HUD. Client-side state auto-drafts and persists in localStorage, exports/imports .json backup files, serializes complete builds into URL-safe Base64 hashes (#b=...), and provides a one-click bilingual AI-agent prompt containing all valid entity IDs.",
     "techStack": [
       "HTML5",
       "CSS3",
@@ -483,10 +483,10 @@ export const INITIAL_PROJECTS: Project[] = [
       "SVG"
     ],
     "architectureHighlights": [
-      "Zero-build single-file architecture bundling 352 Patch 2.51 game entities, CSS Grid HUD, and state engine in index.html",
+      "Zero-build single-file architecture bundling 352 Patch 2.51 game entities, EN/DE localization, CSS Grid HUD, and state engine in index.html",
       "Recursive perk prerequisite validation (req) and live cyberware capacity metering with Fury Zone and Overload states",
       "Context-sensitive right panel switching automatically between Quickhack Queue (Cyberdeck) and OS Telemetry (Sandevistan/Berserk/Chrome Compressor)",
-      "Stateless Base64 URL-hash sharing (#b=...) alongside JSON import/export and a schema-aware AI-agent prompt generator"
+      "Auto-draft localStorage persistence, .json file backup/restore, stateless Base64 URL-hash sharing (#b=...), and a bilingual AI-agent prompt generator"
     ],
     "screenshots": [
       "/screenshots/cyberpunk2077-build-hud/01-overview.png",
