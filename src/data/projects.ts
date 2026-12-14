@@ -508,6 +508,47 @@ export const INITIAL_PROJECTS: Project[] = [
     }
   },
   {
+    "id": "nazu-kreuzwortraetsel",
+    "title": "NazuNazu",
+    "tagline": "Bilingual puzzle platform combining procedural crosswords, unique-solution Sudoku, and sliding block puzzles.",
+    "category": "webapp",
+    "status": "production",
+    "featured": false,
+    "badge": "Active",
+    "problemStatement": "Casual browser puzzle games often rely on static word lists, repetitive layouts, or ad-heavy interfaces without persistent progression. Players who enjoy bilingual brainteasers lack a clean, unified platform that tracks XP, streaks, and mastery across multiple puzzle genres.",
+    "technicalSolution": "NazuNazu pairs a deterministic, seeded puzzle engine in TypeScript with a Next.js App Router frontend and optional PostgreSQL/Prisma persistence. It generates validated German and English crosswords, uniquely solvable 9x9 Sudoku boards, and BFS-verified 6x6 sliding block puzzles with HMAC-signed session tokens and local-storage fallback.",
+    "techStack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Vitest",
+      "CSS Modules"
+    ],
+    "architectureHighlights": [
+      "Seeded procedural generators and validators for crosswords (DE/EN), 9x9 Sudoku, and 6x6 sliding block puzzles with optimal move counts.",
+      "Dual-mode persistence supporting authenticated PostgreSQL accounts via Prisma as well as offline guest play backed by localStorage.",
+      "HMAC-SHA256 signed HTTP-only session cookies and puzzle-start tokens with scrypt password hashing.",
+      "Multi-theme CSS custom property system (Classic, Sakura, Cyber) paired with XP leveling, daily challenges, and 19 unlockable badges."
+    ],
+    "screenshots": [
+      "/screenshots/nazu-kreuzwortraetsel/01-overview.png",
+      "/screenshots/nazu-kreuzwortraetsel/02-feature.png",
+      "/screenshots/nazu-kreuzwortraetsel/03-detail.png"
+    ],
+    "links": {
+      "githubUrl": "https://github.com/Mello2110/nazunazu"
+    },
+    "stats": {
+      "version": "v0.1.0"
+    },
+    "categoryLabel": "Web App / PWA",
+    "sandboxPreview": {
+      "enabled": false
+    }
+  },
+  {
     "id": "progress-bars",
     "title": "Progress Bars",
     "tagline": "Multi-tenant meta-progression tracker for long-term numeric goals and weighted milestone blocks.",
