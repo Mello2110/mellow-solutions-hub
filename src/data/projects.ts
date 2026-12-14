@@ -510,6 +510,7 @@ export const INITIAL_PROJECTS: Project[] = [
   {
     "id": "nazu-kreuzwortraetsel",
     "title": "NazuNazu",
+    "icon": "/icons/projects/nazu-kreuzwortraetsel.jpg",
     "tagline": "Bilingual puzzle platform combining procedural crosswords, unique-solution Sudoku, and sliding block puzzles.",
     "category": "webapp",
     "status": "production",
@@ -538,6 +539,7 @@ export const INITIAL_PROJECTS: Project[] = [
       "/screenshots/nazu-kreuzwortraetsel/03-detail.png"
     ],
     "links": {
+      "demoUrl": "https://nazunazu.vercel.app/",
       "githubUrl": "https://github.com/Mello2110/nazunazu"
     },
     "stats": {
@@ -545,7 +547,9 @@ export const INITIAL_PROJECTS: Project[] = [
     },
     "categoryLabel": "Web App / PWA",
     "sandboxPreview": {
-      "enabled": false
+      "enabled": true,
+      "embedUrl": "https://nazunazu.vercel.app/",
+      "description": "Live deployment hosted on Vercel with Neon PostgreSQL backend and offline guest mode."
     }
   },
   {
